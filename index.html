@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Lab - AR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Análise de Glicemia</h1>
+        
+        <input type="text" id="nomePaciente" placeholder="Nome do paciente">
+        <input type="number" id="valorGlicose" placeholder="Resultado (mg/dL)">
+        
+        <button onclick="processarExame()">Gerar Laudo</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function processarExame() {
+            // Pegamos os valores da tela
+            let nome = document.getElementById('nomePaciente').value;
+            let glicose = document.getElementById('valorGlicose').value;
+            let painel = document.getElementById('resultado');
+
+            // Validação
+            if (nome === "" || glicose === "") {
+                alert("Julia, preencha o nome e o valor!");
+                return;
+            }
+
+            // Lógica do Laudo
+            if (glicose > 99) {
+                painel.innerHTML = `Laudo de ${nome}: <span style="color: red;">Glicemia Alta</span>`;
+            } else {
+                painel.innerHTML = `Laudo de ${nome}: <span style="color: green;">Glicemia Normal</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
